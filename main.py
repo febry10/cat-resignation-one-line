@@ -33,8 +33,10 @@ def _validate(text: str) -> None:
         raise ValueError("letter must not be empty or whitespace-only")
     if text.strip() != text:
         raise ValueError("letter must not start or end with whitespace")
-    if "\n" in text:
+    if "\n" in text or "\r" in text:
         raise ValueError("letter must be a single line")
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in text):
+        raise ValueError("letter must not contain control characters")
     if len(text) > 200:
         raise ValueError("letter exceeds the 200-character gate")
     if len(text.split()) > 25:
